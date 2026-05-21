@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PneumoScan — Análise de Raio-X</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">⬡</span>
+            <span class="logo-text">PneumoScan</span>
+        </div>
+        <div class="header-badge" id="modelBadge">
+            <span class="badge-dot"></span>
+            <span class="badge-label">Verificando modelo...</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="hero-kicker">Inteligência Artificial Médica</p>
+            <h1 class="hero-title">Diagnóstico de<br /><em>Pneumonia</em><br />por Raio-X</h1>
+            <p class="hero-sub">Envie uma imagem de raio-X de tórax e nossa IA analisa em segundos se há sinais de pneumonia.</p>
+        </section>
+
+        <section class="upload-area" id="uploadArea">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-icon">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="8" width="48" height="48" rx="6" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+                        <path d="M32 22v20M22 32l10-10 10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <p class="drop-title">Arraste o raio-X aqui</p>
+                <p class="drop-sub">ou clique para selecionar</p>
+                <span class="drop-formats">JPG · PNG · JPEG</span>
+                <input type="file" id="fileInput" accept="image/*" hidden />
+            </div>
+        </section>
+
+        <section class="result-area" id="resultArea" style="display:none;">
+            <div class="result-card">
+                <div class="result-image-wrap">
+                    <img id="previewImg" src="" alt="Raio-X analisado" />
+                    <div class="result-badge" id="resultBadge"></div>
+                </div>
+                <div class="result-info">
+                    <p class="result-label">Resultado da análise</p>
+                    <h2 class="result-title" id="resultTitle">—</h2>
+                    <div class="confidence-wrap">
+                        <div class="confidence-header">
+                            <span>Confiança do modelo</span>
+                            <span id="confidenceVal">—</span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                    </div>
+                    <div class="result-meta" id="resultMeta"></div>
+                    <div class="disclaimer">
+                        <svg viewBox="0 0 20 20" fill="none"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 4v5m0 2v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        Este resultado é apenas uma estimativa da IA e <strong>não substitui</strong> diagnóstico médico profissional.
+                    </div>
+                    <button class="btn-retry" id="btnRetry">Analisar outro raio-X</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="loading-area" id="loadingArea" style="display:none;">
+            <div class="scan-animation">
+                <div class="scan-body"></div>
+                <div class="scan-line"></div>
+            </div>
+            <p class="loading-text">Analisando imagem...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto educacional · IA treinada com dataset de raio-X de tórax · <span class="mono">CNN + TensorFlow</span></p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
