@@ -1,0 +1,16 @@
+venv311/
+venv/
+__pycache__/
+*.pyc
+
+# modelos
+*.h5
+
+# tensorflow
+*.pb
+
+# vscode
+.vscode/
+
+# arquivos temporários
+*.tmp
